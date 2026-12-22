@@ -1359,6 +1359,57 @@
       transition: none !important;
     }
   }
+
+  /* Language switch */
+  .nav-lang {
+    padding-left: calc(17 * var(--n)) !important;
+    padding-right: calc(17 * var(--n)) !important;
+    min-width: max-content;
+  }
+  @media (max-width: 819px), (orientation: portrait) and (max-width: 1024px) {
+    .nav-tools { gap: calc(15 * var(--n)); }
+    .nav-lang {
+      padding-left: calc(12 * var(--n)) !important;
+      padding-right: calc(12 * var(--n)) !important;
+      font-size: max(11px, calc(15 * var(--n)));
+    }
+  }
+  html[dir="rtl"] body {
+    direction: rtl;
+    font-family: 'Manrope', Arial, sans-serif;
+  }
+  html[dir="rtl"] .oe-section,
+  html[dir="rtl"] .modal-card,
+  html[dir="rtl"] .oe-footer-meta {
+    text-align: right;
+  }
+  html[dir="rtl"] .nav-links,
+  html[dir="rtl"] .oe-footer-links,
+  html[dir="rtl"] .nav-tools {
+    direction: rtl;
+  }
+  html[dir="rtl"] .modal-head,
+  html[dir="rtl"] .alert-row,
+  html[dir="rtl"] .cupping-bar,
+  html[dir="rtl"] .schedule-row {
+    direction: rtl;
+  }
+  html[dir="rtl"] .modal-field input,
+  html[dir="rtl"] .modal-input {
+    text-align: right;
+    direction: rtl;
+  }
+  html[dir="rtl"] .hero-copy {
+    text-align: right;
+    left: auto;
+    right: 6%;
+  }
+  html[dir="rtl"] .oe-lead,
+  html[dir="rtl"] .principle-copy,
+  html[dir="rtl"] .origin-note {
+    text-align: right;
+  }
+
 </style>
 <script type="importmap">
 {
@@ -1395,6 +1446,7 @@
         <path d="m15.5 15.5 5 5"/>
       </svg>
     </button>
+    <button type="button" class="nav-signin nav-lang" id="languageToggle" aria-label="Switch language to Arabic" title="Switch language to Arabic">العربية</button>
     <button type="button" class="nav-signin" id="btnSignIn">Sign In</button>
   </div>
 </header>
@@ -4179,5 +4231,229 @@ updateFilm(performance.now());
 requestRender();
 startSplashIfNeeded();
 </script>
+
+
+<script type="module">
+(() => {
+  const toggle = document.getElementById('languageToggle');
+  if (!toggle) return;
+
+  const EN_AR = {
+    "Home": "الرئيسية",
+    "Process": "طريقة التحضير",
+    "Products": "المنتجات",
+    "Roastery": "المحمصة",
+    "About": "من نحن",
+    "Sign In": "تسجيل الدخول",
+    "Taste the Spiral": "تذوّق القهوة",
+    "Process · Roast to Pull": "من التحميص إلى الفنجان",
+    "Four steps behind the spiral crema.": "أربع خطوات لصناعة طبقة الكريما الحلزونية.",
+    "Every bag is profiled around dense, high-elevation green coffee roasted by circulating hot air so sugars caramelize evenly without scorching the outer edge.": "نختار حبوباً خضراء كثيفة من مزارع مرتفعة، ثم نحمّصها بهواء ساخن متدفق حتى تتكرمل السكريات بتوازن دون احتراق الحبوب.",
+    "Harvest & Density Sort": "الحصاد وفرز الكثافة",
+    "Spiral Airflow Roast": "التحميص بتدفق هوائي حلزوني",
+    "Rest & Degas": "الراحة وتفريغ الغازات",
+    "9-Bar Extraction": "الاستخلاص بضغط 9 بار",
+    "Ripe cherries from partner farms are hand-picked at peak brix, dried on raised beds, and sorted by optical density so every batch expands uniformly inside the drum.": "تُقطف ثمار البن الناضجة يدوياً من المزارع الشريكة عند اكتمال نضجها، ثم تُجفف على أسرّة مرتفعة وتُفرز حسب الكثافة لضمان تحميص متجانس لكل دفعة.",
+    "Clean hot air circulates in a continuous vortex around the tumbling beans, building sweet caramelization through first crack without tipping or smoky bitterness.": "يدور الهواء الساخن النقي حول حبوب البن في دوامة متواصلة، ليمنحها حلاوة الكراميل تدريجياً دون احتراق أو مرارة دخانية.",
+    "Roasted lots cool rapidly in bronze trays, then rest for 48 hours so excess CO₂ releases gently while volatile floral and cocoa aromatics stabilize inside the bag.": "تُبرّد الدفعات المحمصة سريعاً في صوانٍ برونزية، ثم تُترك 48 ساعة ليخرج ثاني أكسيد الكربون الزائد وتستقر روائح الأزهار والكاكاو داخل العبوة.",
+    "Dialed for dense syrupy texture: a calm 93°C infusion under 9 bar pressure yields tiger-stripe crema with a balanced sweet finish across every origin.": "نضبط الاستخلاص لقوام كثيف وغني؛ فالماء بدرجة 93° مئوية وتحت ضغط 9 بار يمنحان كريما مخططاً ونهاية حلوة متوازنة لمختلف المحاصيل.",
+    "Moisture": "الرطوبة",
+    "Elevation": "الارتفاع",
+    "Process": "المعالجة",
+    "Charge temp": "حرارة الشحن",
+    "Development": "التطوير",
+    "Duration": "المدة",
+    "Rest window": "مدة الراحة",
+    "Valve seal": "صمام الإغلاق",
+    "Peak window": "أفضل فترة للاستخدام",
+    "Water temp": "حرارة الماء",
+    "Pressure": "الضغط",
+    "Shot time": "وقت الاستخلاص",
+    "Espresso dose (grams)": "جرعة الإسبريسو (غرام)",
+    "Pour style": "أسلوب الاستخلاص",
+    "Ristretto 1:1.5": "ريستريتو 1:1.5",
+    "Normale 1:2": "نورمالي 1:2",
+    "Lungo 1:2.5": "لونغو 1:2.5",
+    "Target yield": "كمية القهوة المستهدفة",
+    "Roastery · Small-Batch House": "المحمصة · إنتاج بدفعات صغيرة",
+    "Roasted every Tuesday in 12 kg lots.": "نحمّص كل يوم ثلاثاء بدفعات وزنها 12 كغ.",
+    "Our sunlit drum room pairs low-emission heat exchange with tight batch telemetry. Every lot cools rapidly in bronze trays, gets sealed in recyclable matte pouches, and leaves the bench within 48 hours of roasting.": "تجمع غرفة التحميص المضيئة بين نظام حراري منخفض الانبعاثات ومراقبة دقيقة لكل دفعة. تُبرّد الحبوب سريعاً في صوانٍ برونزية، ثم تُعبأ في أكياس مطفية قابلة لإعادة التدوير وتُجهّز خلال 48 ساعة من التحميص.",
+    "Batch size": "حجم الدفعة",
+    "Inlet temp": "حرارة الإدخال",
+    "Dispatch": "الشحن",
+    "Origin": "المنشأ",
+    "Tasting notes": "نكهات التذوق",
+    "Roast day": "يوم التحميص",
+    "Batch ID": "رقم الدفعة",
+    "Friday Public Cupping": "جلسة تذوق مفتوحة يوم الجمعة",
+    "Taste all six harvests side by side on travertine at the roastery bar.": "تذوّق المحاصيل الستة جنباً إلى جنب على طاولة المحمصة.",
+    "Reserve seat": "احجز مقعداً",
+    "About · Oat & Ember": "عن Oat & Ember",
+    "Built for slow mornings and syrupy espresso.": "قهوة صُممت لصباح هادئ وإسبريسو غني.",
+    "Oat & Ember started around a single question: how do we preserve the delicate aromatics of washed Ethiopian and Colombian coffees while delivering the thick, tiger-stripe body of classic Italian espresso? Six seasonal harvests answer it year-round.": "بدأت Oat & Ember بسؤال واحد: كيف نحافظ على الروائح الرقيقة للقهوة الإثيوبية والكولومبية المغسولة، مع تقديم قوام الإسبريسو الإيطالي الغني؟ محاصيلنا الموسمية الستة تجيب عن هذا السؤال طوال العام.",
+    "Browse the six bags": "تصفّح عبوات البن الست",
+    "Watch the pour film": "شاهد مشهد تحضير القهوة",
+    "Direct-Farm Sourcing": "توريد مباشر من المزارع",
+    "Long-term harvest contracts across Brazil, Ethiopia, Colombia, and Costa Rica pay above specialty minimums with full farm-gate transparency.": "نعتمد عقود حصاد طويلة الأجل مع مزارع في البرازيل وإثيوبيا وكولومبيا وكوستاريكا، بأسعار عادلة وشفافية من المزرعة.",
+    "Small-Lot Freshness": "طزاجة الدفعات الصغيرة",
+    "No warehouse backlog. Every online order joins the Tuesday roast roster and ships rested for peak espresso extraction.": "لا نخزّن القهوة لفترات طويلة. ينضم كل طلب إلى جدول تحميص الثلاثاء ويُشحن بعد فترة الراحة المناسبة لاستخلاص الإسبريسو.",
+    "Minimal Packaging": "تغليف بسيط",
+    "Unbleached linen-inspired inks, recyclable mono-material bags, and one-way degassing valves designed to keep aromatics locked in.": "أحبار مستوحاة من الكتان غير المبيّض، وأكياس أحادية المادة قابلة لإعادة التدوير، وصمامات أحادية الاتجاه للحفاظ على الروائح.",
+    "Roasted every Tuesday · Dispatched within 48 hours": "تحميص كل ثلاثاء · الشحن خلال 48 ساعة",
+    "© 2026 Oat & Ember Roastery": "© 2026 محمصة Oat & Ember",
+    "Roast alerts": "تنبيهات التحميص",
+    "Stay ahead of small-batch Tuesday releases and seasonal micro-lots.": "كن أول من يعرف بإصدارات الثلاثاء والدفعات الموسمية المحدودة.",
+    "Next Tuesday Roast": "تحميص الثلاثاء القادم",
+    "· 12 kg lots": "· دفعات 12 كغ",
+    "48 h ship": "الشحن خلال 48 ساعة",
+    "Friday Cupping Table": "طاولة تذوق الجمعة",
+    "· 3 sessions": "· 3 جلسات",
+    "Open": "متاح",
+    "Alerts paused": "التنبيهات متوقفة",
+    "Enable alerts": "تفعيل التنبيهات",
+    "Pause alerts": "إيقاف التنبيهات",
+    "Search roasts": "ابحث عن القهوة",
+    "Member access": "دخول الأعضاء",
+    "Name": "الاسم",
+    "Email": "البريد الإلكتروني",
+    "Sign out": "تسجيل الخروج",
+    "Dismiss": "إغلاق",
+    "View bag": "عرض العبوة",
+    "Section": "قسم",
+    "Single Origin": "منشأ واحد",
+    "Home — Pour Film": "الرئيسية — مشهد التحضير",
+    "Process — Four Steps & Brew Guide": "طريقة التحضير — أربع خطوات ودليل الاستخلاص",
+    "Products — 3D Coffee Bag Carousel": "المنتجات — عرض عبوات القهوة ثلاثي الأبعاد",
+    "Roastery — Schedule & Cupping": "المحمصة — الجدول وجلسات التذوق",
+    "About — Story & Sourcing": "من نحن — القصة ومصادر البن",
+    "No matching origins or sections found.": "لم يتم العثور على منشأ أو قسم مطابق.",
+    "Please enter a valid email address.": "يرجى إدخال بريد إلكتروني صحيح.",
+    "Signed out.": "تم تسجيل الخروج.",
+    "Cocoa / Hazelnut": "كاكاو / بندق",
+    "Peach / Jasmine": "خوخ / ياسمين",
+    "Toffee": "توفي",
+    "Caramel": "كراميل",
+    "Honey / Citrus": "عسل / حمضيات",
+    "Bergamot": "برغموت",
+    "Close alerts": "إغلاق التنبيهات",
+    "Close search": "إغلاق البحث",
+    "Close sign in": "إغلاق نافذة الدخول",
+    "Primary navigation": "القائمة الرئيسية",
+    "Site sections": "أقسام الموقع",
+    "Roast alerts": "تنبيهات التحميص",
+    "Search roasts": "البحث عن القهوة",
+    "Espresso pour film": "مشهد صب الإسبريسو",
+    "Espresso pouring into a glass cup over a swirling crema vortex": "صب الإسبريسو في كوب زجاجي فوق دوامة الكريما",
+    "Single origin coffee bag carousel": "عرض عبوات قهوة من محاصيل أحادية المنشأ",
+    "Choose coffee origin": "اختر منشأ القهوة",
+    "Extraction process stages": "مراحل عملية الاستخلاص",
+    "Brew ratio guide": "دليل نسب تحضير القهوة",
+    "Espresso ratio style": "نسبة تحضير الإسبريسو",
+    "Weekly roast schedule": "جدول التحميص الأسبوعي",
+    "Choose a cupping time": "اختر موعد جلسة التذوق",
+    "Three ceramic cupping cups with crema, brass spoon, and roasted coffee beans on travertine stone": "ثلاثة أكواب تذوق خزفية مع الكريما وملعقة نحاسية وحبوب قهوة محمصة",
+    "Jump to an origin in the 3D carousel": "انتقل إلى منشأ في العرض ثلاثي الأبعاد",
+    "Footer navigation": "روابط أسفل الصفحة",
+    "Search origin, flavor note, or section...": "ابحث عن المنشأ أو النكهة أو القسم...",
+    "Lina": "لينا"
+  };
+
+  const AR_EN = Object.fromEntries(Object.entries(EN_AR).map(([en, ar]) => [ar, en]));
+  const getLang = () => localStorage.getItem('oe_language') === 'ar' ? 'ar' : 'en';
+
+  function translateValue(value, lang) {
+    const trimmed = value.trim();
+    if (!trimmed) return value;
+    const dictionary = lang === 'ar' ? EN_AR : AR_EN;
+    if (dictionary[trimmed]) return value.replace(trimmed, dictionary[trimmed]);
+
+    if (lang === 'ar') {
+      let match = trimmed.match(/^Tue (\d{2}:\d{2})$/);
+      if (match) return value.replace(trimmed, 'الثلاثاء ' + match[1]);
+      match = trimmed.match(/^Fri (\d{2}:\d{2})$/);
+      if (match) return value.replace(trimmed, 'الجمعة ' + match[1]);
+      match = trimmed.match(/^Signed in as (.+)\.$/);
+      if (match) return value.replace(trimmed, 'تم تسجيل الدخول باسم ' + match[1] + '.');
+      match = trimmed.match(/^Added (.+) \((.+)\) to your tasting spiral\.$/);
+      if (match) return value.replace(trimmed, 'أُضيف ' + match[1] + ' (' + match[2] + ') إلى قائمة تذوقك.');
+      match = trimmed.match(/^Cupping seat held for (.+) at Oat & Ember\.$/);
+      if (match) return value.replace(trimmed, 'تم حجز مقعد لجلسة التذوق ' + match[1] + ' في Oat & Ember.');
+      match = trimmed.match(/^OE-(\d+)$/);
+      if (match) return value;
+    } else {
+      let match = trimmed.match(/^الثلاثاء (\d{2}:\d{2})$/);
+      if (match) return value.replace(trimmed, 'Tue ' + match[1]);
+      match = trimmed.match(/^الجمعة (\d{2}:\d{2})$/);
+      if (match) return value.replace(trimmed, 'Fri ' + match[1]);
+      match = trimmed.match(/^تم تسجيل الدخول باسم (.+)\.$/);
+      if (match) return value.replace(trimmed, 'Signed in as ' + match[1] + '.');
+      match = trimmed.match(/^أُضيف (.+) \((.+)\) إلى قائمة تذوقك\.$/);
+      if (match) return value.replace(trimmed, 'Added ' + match[1] + ' (' + match[2] + ') to your tasting spiral.');
+      match = trimmed.match(/^تم حجز مقعد لجلسة التذوق (.+) في Oat & Ember\.$/);
+      if (match) return value.replace(trimmed, 'Cupping seat held for ' + match[1] + ' at Oat & Ember.');
+    }
+    return value;
+  }
+
+  function translateTree(root, lang) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const parent = node.parentElement;
+        if (!parent || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/i.test(parent.tagName)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    let node;
+    while ((node = walker.nextNode())) {
+      const next = translateValue(node.nodeValue || '', lang);
+      if (next !== node.nodeValue) node.nodeValue = next;
+    }
+
+    const elements = root.querySelectorAll ? root.querySelectorAll('[placeholder],[aria-label],[title],[alt]') : [];
+    elements.forEach((el) => {
+      ['placeholder', 'aria-label', 'title', 'alt'].forEach((attr) => {
+        if (!el.hasAttribute(attr)) return;
+        const before = el.getAttribute(attr);
+        const after = translateValue(before, lang);
+        if (after !== before) el.setAttribute(attr, after);
+      });
+    });
+  }
+
+  function setLanguage(lang) {
+    const safeLang = lang === 'ar' ? 'ar' : 'en';
+    document.documentElement.lang = safeLang;
+    document.documentElement.dir = safeLang === 'ar' ? 'rtl' : 'ltr';
+    localStorage.setItem('oe_language', safeLang);
+    toggle.textContent = safeLang === 'ar' ? 'English' : 'العربية';
+    toggle.setAttribute('aria-label', safeLang === 'ar' ? 'Switch language to English' : 'تبديل اللغة إلى العربية');
+    toggle.setAttribute('title', safeLang === 'ar' ? 'Switch language to English' : 'تبديل اللغة إلى العربية');
+    translateTree(document.body, safeLang);
+  }
+
+  const observer = new MutationObserver((records) => {
+    const lang = getLang();
+    records.forEach((record) => {
+      if (record.type === 'characterData') {
+        const next = translateValue(record.target.nodeValue || '', lang);
+        if (next !== record.target.nodeValue) record.target.nodeValue = next;
+      }
+      record.addedNodes && record.addedNodes.forEach((node) => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const next = translateValue(node.nodeValue || '', lang);
+          if (next !== node.nodeValue) node.nodeValue = next;
+        } else if (node.nodeType === Node.ELEMENT_NODE) {
+          translateTree(node, lang);
+        }
+      });
+    });
+  });
+  observer.observe(document.body, {subtree: true, childList: true, characterData: true});
+
+  toggle.addEventListener('click', () => setLanguage(getLang() === 'ar' ? 'en' : 'ar'));
+  setLanguage(getLang());
+})();
+</script>
+
 </body>
 </html>
