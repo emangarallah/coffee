@@ -4239,6 +4239,21 @@ startSplashIfNeeded();
   if (!toggle) return;
 
   const EN_AR = {
+    "POUR IN": "تدفّق",
+    "SPIRALS.": "حلزونية.",
+    "CREMA": "كريما",
+    "48 Hours": "48 ساعة",
+    "Washed / Nat.": "مغسولة / طبيعية",
+    "93°C · 9 BAR · 28 SEC": "93°م · 9 بار · 28 ثانية",
+    "208°C · 11 min": "208°م · 11 دقيقة",
+    "93°C · 28 sec": "93°م · 28 ثانية",
+    "28 sec": "28 ثانية",
+    "93°C": "93°م",
+    "208°C": "208°م",
+    "48 h": "48 ساعة",
+    "12 kg": "12 كغ",
+    "36 g": "36 غ",
+    "18g": "18 غ",
     "Home": "الرئيسية",
     "Process": "طريقة التحضير",
     "Products": "المنتجات",
@@ -4378,6 +4393,14 @@ startSplashIfNeeded();
       if (match) return value.replace(trimmed, 'أُضيف ' + match[1] + ' (' + match[2] + ') إلى قائمة تذوقك.');
       match = trimmed.match(/^Cupping seat held for (.+) at Oat & Ember\.$/);
       if (match) return value.replace(trimmed, 'تم حجز مقعد لجلسة التذوق ' + match[1] + ' في Oat & Ember.');
+      match = trimmed.match(/^(\d+(?:\.\d+)?)g$/);
+      if (match) return value.replace(trimmed, match[1] + ' غ');
+      match = trimmed.match(/^(\d+(?:\.\d+)?)\s*g$/);
+      if (match) return value.replace(trimmed, match[1] + ' غ');
+      match = trimmed.match(/^(\d+(?:\.\d+)?)\s*sec$/i);
+      if (match) return value.replace(trimmed, match[1] + ' ثانية');
+      match = trimmed.match(/^(\d+(?:\.\d+)?)°C$/);
+      if (match) return value.replace(trimmed, match[1] + '°م');
       match = trimmed.match(/^OE-(\d+)$/);
       if (match) return value;
     } else {
