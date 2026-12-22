@@ -1,0 +1,6 @@
+{
+  "name": "Oat & Ember",
+  "description": "Pour in spirals — an interactive scroll film and 3D coffee bag carousel for Oat & Ember roastery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
