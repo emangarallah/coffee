@@ -4414,6 +4414,12 @@ startSplashIfNeeded();
       if (match) return value.replace(trimmed, 'Added ' + match[1] + ' (' + match[2] + ') to your tasting spiral.');
       match = trimmed.match(/^تم حجز مقعد لجلسة التذوق (.+) في Oat & Ember\.$/);
       if (match) return value.replace(trimmed, 'Cupping seat held for ' + match[1] + ' at Oat & Ember.');
+      let numericMatch = trimmed.match(/^(\d+(?:\.\d+)?)\s*غ$/);
+      if (numericMatch) return value.replace(trimmed, numericMatch[1] + 'g');
+      numericMatch = trimmed.match(/^(\d+(?:\.\d+)?)\s*ثانية$/);
+      if (numericMatch) return value.replace(trimmed, numericMatch[1] + ' sec');
+      numericMatch = trimmed.match(/^(\d+(?:\.\d+)?)°م$/);
+      if (numericMatch) return value.replace(trimmed, numericMatch[1] + '°C');
     }
     return value;
   }
